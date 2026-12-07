@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fellowship Visa Check</title>
+<meta name="description" content="H-1B vs J-1 sponsorship for 49 non-ACGME cardiology-related fellowships open to internal-medicine graduates, verified against program pages, directories and GME policies (Dec 6, 2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --ink: #16201e; --muted: #586562; --line: #d9e1de;
+  --accent: #0e5a54; --accent-soft: #e2efed;
+  --both: #0e5a54; --both-soft: #e2efed;
+  --j1: #2f4f9a; --j1-soft: #e5ebf8;
+  --unclear: #8a5a00; --unclear-soft: #fbf0d9;
+  --none: #a8261c; --none-soft: #f8e6e3;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1413; --surface: #151d1c; --ink: #e4ebe9; --muted: #9aa8a4; --line: #2a3634;
+    --accent: #6cc0b6; --accent-soft: #17312e;
+    --both: #6cc0b6; --both-soft: #17312e; --j1: #9db4ef; --j1-soft: #1c2440;
+    --unclear: #e9b85c; --unclear-soft: #33270f; --none: #f08a7f; --none-soft: #3a1c19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1413; --surface: #151d1c; --ink: #e4ebe9; --muted: #9aa8a4; --line: #2a3634;
+  --accent: #6cc0b6; --accent-soft: #17312e;
+  --both: #6cc0b6; --both-soft: #17312e; --j1: #9db4ef; --j1-soft: #1c2440;
+  --unclear: #e9b85c; --unclear-soft: #33270f; --none: #f08a7f; --none-soft: #3a1c19;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15.5px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(21px, 3vw, 26px); font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { max-width: 70ch; font-size: 17px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+header { display: grid; gap: 16px; }
+.stamp { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; align-content: start; border-top: 3px solid transparent; }
+.stat b { font-family: var(--font-display); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--muted); }
+.stat.both { border-top-color: var(--both); } .stat.both b { color: var(--both); }
+.stat.j1 { border-top-color: var(--j1); } .stat.j1 b { color: var(--j1); }
+.stat.unclear { border-top-color: var(--unclear); } .stat.unclear b { color: var(--unclear); }
+.stat.none { border-top-color: var(--none); } .stat.none b { color: var(--none); }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.bar i { display: block; height: 100%; }
+
+.callout { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+.callout.warn { border-color: var(--unclear); background: var(--unclear-soft); }
+.callout ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.filters { display: grid; gap: 10px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.frow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.frow > span { font-size: 12px; color: var(--muted); min-width: 96px; }
+.chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.search { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: min(100%, 340px); }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.group { display: grid; gap: 12px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.group-head p { max-width: 70ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card.both { border-left-color: var(--both); } .card.j1 { border-left-color: var(--j1); }
+.card.unclear { border-left-color: var(--unclear); } .card.none { border-left-color: var(--none); }
+.card.dropped { opacity: .82; }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.card h3 { font-size: 16px; }
+.inst { font-size: 13px; color: var(--muted); }
+.num { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 11.5px; font-weight: 600; border-radius: 4px; padding: 1px 7px; background: var(--accent-soft); color: var(--ink); white-space: nowrap; }
+.tag.both { background: var(--both-soft); color: var(--both); }
+.tag.j1 { background: var(--j1-soft); color: var(--j1); }
+.tag.unclear { background: var(--unclear-soft); color: var(--unclear); }
+.tag.none, .tag.bad { background: var(--none-soft); color: var(--none); }
+.tag.plain { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--line); font-size: 14px; font-style: italic; }
+.note { font-size: 13.5px; color: var(--muted); }
+.src { font-size: 13px; }
+.empty { color: var(--muted); font-size: 14px; }
+
+table.legend { border-collapse: collapse; font-size: 14px; width: 100%; }
+table.legend td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.legend td:first-child { white-space: nowrap; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Cardiology bridge fellowships · visa sponsorship</p>
+  <h1>Which fellowships take H-1B, and which are J-1 only</h1>
+  <p class="lede">Forty-nine mostly non-ACGME cardiology-related fellowships checked for July 2027 entry: preventive, vascular, imaging, heart failure, cardio-oncology, women's heart and research years. Each one was checked against its own page first, then official directories, then the institution's GME visa policy. A visa type is never assumed from reputation.</p>
+  <div class="stamp"><span>Verified Dec 6, 2026</span><span>49 programs (36 on the shortlist, 13 dropped)</span><span><a href="../">← Hospitalist job board</a></span></div>
+  <div class="stats" id="stats"></div>
+  <div class="bar" id="bar" role="img"></div>
+</header>
+
+<div class="callout warn">
+  <h3>Read before relying on any row</h3>
+  <ul class="small">
+    <li><b>Only one program states H-1B + J-1 on its own page without conditions</b> (Baylor Preventive). Most "H-1B + J-1" rows rest on an institution-wide GME policy, or on "case-by-case" or "transfer-only" wording. Get it in writing.</li>
+    <li><b>If residency is on an ECFMG J-1</b>, the 212(e) two-year home-residence rule blocks H-1B without a waiver, so only the J-1 routes apply.</li>
+    <li><b>H-1B at academic centers usually needs USMLE Step 3</b> and a state training license before the start date.</li>
+    <li><b>J-1 for a non-ACGME clinical year</b> needs the institution to hold ACGME Non-Standard Training (NST) recognition. No public list of recognized institutions exists.</li>
+    <li>Several programs require a <b>completed cardiology fellowship</b>. These are flagged "Needs cardiology fellowship", and the visa answer doesn't matter for an IM-only graduate.</li>
+  </ul>
+</div>
+
+<section class="filters" aria-label="Filters">
+  <div class="frow"><span>Visa</span>
+    <button class="chip" data-f="cat" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="cat" data-v="both" aria-pressed="false">H-1B + J-1</button>
+    <button class="chip" data-f="cat" data-v="j1" aria-pressed="false">J-1 only</button>
+    <button class="chip" data-f="cat" data-v="unclear" aria-pressed="false">Unclear</button>
+    <button class="chip" data-f="cat" data-v="none" aria-pressed="false">No visa</button>
+  </div>
+  <div class="frow"><span>List</span>
+    <button class="chip" data-f="list" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="list" data-v="active" aria-pressed="false">Shortlist</button>
+    <button class="chip" data-f="list" data-v="dropped" aria-pressed="false">Dropped</button>
+  </div>
+  <div class="frow"><span>Eligibility</span>
+    <button class="chip" data-f="im" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="im" data-v="ok" aria-pressed="false">Hide "needs cardiology fellowship"</button>
+  </div>
+  <div class="frow"><span>Search</span>
+    <input class="search" id="q" type="search" placeholder="Program, institution, field…" aria-label="Search programs">
+    <span class="count" id="count"></span>
+  </div>
+</section>
+
+<main id="groups" class="wrap" style="gap:36px"></main>
+
+<section class="group">
+  <h2>How each row was graded</h2>
+  <table class="legend small">
+    <tr><td><span class="tag plain">Program page</span></td><td>The program's own page states the visa terms. This is the strongest evidence.</td></tr>
+    <tr><td><span class="tag plain">Directory</span></td><td>An official directory entry (ACC Prevention or Imaging section, SCMR). These are self-reported and often undated.</td></tr>
+    <tr><td><span class="tag plain">Institution policy</span></td><td>A GME visa policy for the whole institution. The program page itself is silent.</td></tr>
+    <tr><td><span class="tag plain">Search snippet</span></td><td>The page blocked access or was removed, so the wording comes from a search-engine excerpt or an archived copy.</td></tr>
+  </table>
+  <p class="note">H-1B Labor Condition Application (LCA) filings from h1bdata.info are noted as supporting evidence only. Fellows are usually filed under generic titles, so a missing filing proves nothing.</p>
+</section>
+
+<footer>
+  <p>Not legal advice. Directory entries and GME policies change. Confirm visa type, Step 3 timing and the July 2027 cycle with each program by email before applying.</p>
+  <p>Numbers (#) match a handwritten shortlist. Items 14–15 were not available.</p>
+</footer>
+</div>
+
+<script>
+const P = [
+// ---------- H-1B + J-1 ----------
+{n:"25",prog:"Preventive Cardiology",inst:"Baylor College of Medicine, Houston TX",cat:"both",list:"active",im:"ok",lvl:"Program page",
+ q:"Eligibility for NIH training grant position (US citizen or resident) is preferred, but outstanding foreign applicants with H1 or J1 visa will also be considered.",
+ url:"https://www.bcm.edu/departments/medicine/sections-and-divisions/cardiovascular-research/atherosclerosis-and-vascular-medicine/education/preventive-cardiology-fellowship",
+ note:"Citizens or residents preferred for the T32 slot. 1–2 fellows a year.",dl:"Deadline Dec 6, 2026"},
+{n:"12",prog:"Cardiac Arrhythmia Fellowship (1 yr, non-ACGME)",inst:"University of Kansas Medical Center",cat:"both",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Listed as “Cardiac Arrhythmia NST (Internal Medicine)”. GME: “H-1B visa sponsorship is reviewed on a case-by-case basis and dependent upon a program's ability to sponsor.”",
+ url:"https://www.kumc.edu/school-of-medicine/gme/information-for-residents-and-fellows/residency-and-fellowship-programs.html",
+ note:"The NST tag means J-1 is possible. H-1B is case by case and needs Step 3 and a Kansas license. LCA filed in 2020 for “Cardiac Arrhythmia Fellow” ($61,718). The program page is silent.",dl:"Deadline Dec 31"},
+{n:"19",prog:"Preventive Cardiology",inst:"Lenox Hill Hospital (Northwell), New York NY",cat:"both",list:"active",im:"ok",lvl:"Search snippet",
+ q:"Northwell may consider the H-1 and J-1 visas pursuant to its policy.",
+ url:"https://physicians.northwell.edu/education/graduate-medical-education/fellowship-preventative-cardiology-lenox-hill-hospital",
+ note:"“May consider” is Northwell-wide wording, not a commitment. The ACC directory says “Visa: Yes”. The page blocks automated reading."},
+{n:"4",prog:"Heart Failure / PH / CICU (1 yr, NST)",inst:"UAB, Birmingham AL",cat:"both",list:"active",im:"ok",lvl:"Program page",
+ q:"The division can sponsor J-1 Visas. We do not sponsor H-1B visas unless you are currently within the US.",
+ url:"https://www.uab.edu/medicine/cardiovascular/education/heart-failure-fellowship-program",
+ note:"H-1B is available only as a transfer for someone already in the US. PGY-4 level, non-ACGME.",dl:"Window Dec 1–31, 2026"},
+{n:"41",prog:"Cardio-Oncology",inst:"Memorial Sloan Kettering, New York NY",cat:"both",list:"active",im:"ok",lvl:"Institution policy",
+ q:"MSK can only sponsor trainees for H-1B visas when an applicant is currently on an H-1B visa engaged in graduate medical training at another institution in the U.S., or in another valid visa status for which a change of status within the U.S. is possible.",
+ url:"https://www.mskcc.org/hcp-education-training/graduate-medical-education/information-for-clinical-applicants/visa-sponsorship",
+ note:"J-1 or H-1B, with H-1B only as a transfer or change of status. The program page is silent."},
+{n:"34a",prog:"Preventive Cardiology (PGY-4 IM track)",inst:"Houston Methodist, Houston TX",cat:"both",list:"active",im:"ok",lvl:"Directory",
+ q:"Our program primarily sponsors J-1 visas… H1B visa sponsorship will be approved on a case-by-case basis.",
+ url:"https://www.acc.org/membership/sections-and-councils/prevention-of-cardiovascular-disease-section/resources/fellowship-programs",
+ note:"Mostly J-1. No official page yet. All 3 Steps required. The IM track wants an extra credential (e.g. PhD, nutrition or HTN training). 1 fellow."},
+{n:"3",prog:"Vascular Medicine",inst:"Cleveland Clinic, Cleveland OH",cat:"both",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Graduate Medical Education (residency, fellowship) • H-1B Temporary Worker • J-1 Exchange Visitor in the Alien Physician category",
+ url:"https://my.clevelandclinic.org/-/scassets/files/org/graduate-medical-education/visa-info-2025.pdf",
+ note:"The program page is silent. H-1B needs Steps 1–3 and an Ohio training certificate.",dl:"Closed Dec 4, 2026"},
+{n:"39",prog:"Chronic / Advanced Heart Failure (1 yr, non-ACGME)",inst:"Jefferson Einstein, Philadelphia PA",cat:"both",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Jefferson Health sponsors H1B and J1 visas at its sole discretion for residents or fellows…",
+ url:"https://www.jefferson.edu/international-services/visa-guidance-2510.html",
+ note:"Sponsorship is “at its sole discretion”. The program page is silent. H-1B needs Step 3. Open to IM graduates."},
+{n:"10",prog:"Vascular Medicine",inst:"Thomas Jefferson University Hospital, Philadelphia PA",cat:"both",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Jefferson Health sponsors H1B and J1 visas at its sole discretion…",
+ url:"https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/departments/surgery/divisions/vascular-medicine/vascular-medicine-fellowship-program/application-process.html",
+ note:"The program page is stale and says it is “not currently accepting applications”. Confirm the program is active.",dl:"Not accepting applications"},
+{n:"6",prog:"Preventive Cardiology",inst:"Mayo Clinic, Rochester MN",cat:"both",list:"dropped",im:"ok",lvl:"Institution policy",
+ q:"Mayo Clinic supports multiple visa types, including H-1B … and ECFMG J-1 visa sponsorship for residents and fellows enrolled in graduate medical education.",
+ url:"https://college.mayo.edu/academics/residencies-and-fellowships/admissions-and-benefits/",
+ note:"The ACC directory says “Visa: Yes”. Mayo will not file a new H-1B that triggers the $100K fee, so it uses J-1 instead. A change of employer within the US is fine."},
+{n:"13",prog:"Thrombosis Fellowship",inst:"Cleveland Clinic, Cleveland OH",cat:"both",list:"dropped",im:"ok",lvl:"Institution policy",
+ q:"Graduate Medical Education (residency, fellowship) • H-1B Temporary Worker • J-1 Exchange Visitor",
+ url:"https://my.clevelandclinic.org/departments/heart/medical-professionals/fellowship-residency/thrombosis",
+ note:"The program page is silent. Open to IM or cardiology graduates. H-1B needs Step 3 and an Ohio certificate."},
+// ---------- J-1 only ----------
+{n:"1",prog:"Advanced Cardiac Imaging",inst:"West Virginia University",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"Our institution does NOT sponsor H-1B Visas; we sponsor ONLY J-1 Visas, NO EXCEPTIONS.",
+ url:"https://medicine.wvu.edu/cardiology/fellowships/advanced-cardiac-imaging-fellowship/",
+ note:"Strong preference for applicants who have finished a cardiology fellowship."},
+{n:"5",prog:"Preventive Cardiology",inst:"UConn Health, Hartford CT",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"Unfortunately, our program does not support applications from those on H1B Visas.",
+ url:"https://health.uconn.edu/graduate-medical-education/preventive-cardiology/application-information",
+ note:"J-1 acceptable. Step 3 required.",dl:"Deadline Dec 30–31"},
+{n:"33",prog:"Preventive Cardiology",inst:"NYU Langone, New York NY",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"NYU Langone does not offer H-1B sponsorship for house staff, residents, or fellows.",
+ url:"https://med.nyu.edu/departments-institutes/medicine/divisions/cardiology/education/advanced-fellowships/preventive-cardiology/application",
+ note:"J-1 through ECFMG.",dl:"Deadline Dec 15"},
+{n:"21",prog:"Clinical Vascular Medicine",inst:"Massachusetts General Hospital, Boston MA",cat:"j1",list:"active",im:"ok",lvl:"Search snippet",
+ q:"Only ECMFG J1 visas will be sponsored (if applicable)",
+ url:"https://www.massgeneral.org/heart-center/education-and-training/clinical-vascular-medicine-fellowship",
+ note:"From an archived copy (July 2026); the live page was removed. 2026-27 was filled. Step 3 required."},
+{n:"7",prog:"Women's Cardiovascular Fellowship",inst:"The Christ Hospital, Cincinnati OH",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"J-1, J-2, or O-1 visa for non-U.S. citizens",
+ url:"https://www.thechristhospital.com/healthcare-professionals/womens-cardiovascular-fellowship/",
+ note:"Also accepts O-1. No H-1B. All 3 Steps required.",dl:"Deadline Jan 4, 2027"},
+{n:"32",prog:"Women's Heart Fellowship",inst:"Cedars-Sinai, Los Angeles CA",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"ECFMG-issued J-1 visas will be accepted upon review and approval by the institution's HR and Visa Office.",
+ url:"https://www.cedars-sinai.edu/education/graduate-medical/fellowship/womens-health.html",
+ note:"Step 3 score required.",dl:"Deadline Dec 31"},
+{n:"42",prog:"Hypertension Fellowship",inst:"University of Chicago",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"Foreign Medical Graduates need to have a J1 Visa or Green Card.",
+ url:"https://medicine.uchicago.edu/sections/nephrology/training-programs/hypertension/",
+ note:"Run by Nephrology. Requires a US IM residency."},
+{n:"27",prog:"Cardiovascular Disease Research Pathway",inst:"UTHealth Houston (McGovern)",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"We only sponsor J-1 visas and require international graduates to meet the terms for a Physician-in-Training.",
+ url:"https://med.uth.edu/heartandvascular/education/fellowship-programs/crdp/",
+ note:"1 year, approved by the Texas Medical Board. Review starts in December."},
+{n:"38",prog:"Advanced Heart Failure",inst:"UTHealth Houston / Memorial Hermann",cat:"j1",list:"active",im:"ok",lvl:"Program page",
+ q:"The University of Texas Health Science Center only sponsors J-1 Visas.",
+ url:"https://med.uth.edu/cahf/education/non-accredited-advanced-heart-failure-and-transplant-program/",
+ note:"The ACGME AHF requires a completed cardiology fellowship. The non-accredited HF/PH/ICU year is the possible IM option; its page is silent, but UTHealth “does not sponsor H-1B visas for purposes of medical training”."},
+{n:"26",prog:"Translational Cardiovascular Research",inst:"Loyola University Medical Center, Chicago IL",cat:"j1",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Applicants must be eligible for a J-1 or J-2 Visa. These are the only visa types supported by our institution.",
+ url:"https://www.luc.edu/stritch/cvri/cvriresearchfellowship/",
+ note:"The program page still advertises July 2022, so it may be dormant. Ask whether it's running."},
+{n:"47",prog:"Advanced Noninvasive Cardiac Imaging",inst:"Brown University / Rhode Island Hospital",cat:"j1",list:"active",im:"ok",lvl:"Directory",
+ q:"Applicants requiring J-1 visa are welcome to apply. — Accept Visa Status: J-Visa",
+ url:"https://scmr.org/listings/brown-university-advanced-noninvasive-cardiac-imaging-1-year-fellowship/",
+ note:"Mentions IM graduates. An H-1B LCA for this exact title was filed in 2025, so ask about H-1B."},
+{n:"40",prog:"Advanced Heart Failure & Transplant (ACGME)",inst:"U of Arizona COM-Phoenix / Banner",cat:"j1",list:"active",im:"cards",lvl:"Program page",
+ q:"The University of Arizona does not sponsor H1B Visas, and your application cannot be considered.",
+ url:"https://phoenixmed.arizona.edu/programs/graduate-medical-education/fellowship-programs/advanced-heart-failure-and-transplant/how-apply",
+ note:"ACGME AHF through ERAS, so it needs a completed cardiology fellowship."},
+{n:"16",prog:"Advanced Noninvasive Cardiac Imaging (NST)",inst:"University of Pennsylvania",cat:"j1",list:"active",im:"cards",lvl:"Directory",
+ q:"Visa Status Accepted: US Citizens, Green card, J1 Visa",
+ url:"https://www.acc.org/membership/sections-and-councils/imaging-section/training-resources",
+ note:"Requires a completed 3-year cardiology fellowship. The next intake is July 2028."},
+{n:"34b",prog:"Cardiovascular Imaging",inst:"Houston Methodist DeBakey, Houston TX",cat:"j1",list:"active",im:"cards",lvl:"Program page",
+ q:"Our program sponsors J-1 visas.",
+ url:"https://houstonmethodist.org/education/medical/graduate-medical-education/cardiovascular-imaging-fellowship/eligibility-and-application",
+ note:"Every track requires a completed cardiology fellowship."},
+{n:"31",prog:"Onco-Cardiology",inst:"MD Anderson, Houston TX",cat:"j1",list:"dropped",im:"ok",lvl:"Institution policy",
+ q:"The J-1 visa is the required visa.",
+ url:"https://www.mdanderson.org/education-training/clinical-training/graduate-medical-education/gme-trainee-resources/eligibility-requirements.html",
+ note:"IM graduates considered case by case. The program page is silent."},
+{n:"21",prog:"Women's Heart Health (MGB)",inst:"Mass General Brigham, Boston MA",cat:"j1",list:"dropped",im:"cards",lvl:"Program page",
+ q:"J-1 visa for non-U.S. citizens (Please note, this is the only type of visa accepted).",
+ url:"https://research.massgeneralbrigham.org/en/education-and-training/graduate-medical-education/hvi/mgb-womens-heart-health-fellowship",
+ note:"Requires a completed cardiology fellowship."},
+{n:"21",prog:"Cardio-Oncology & Amyloid (MGB)",inst:"Mass General Brigham, Boston MA",cat:"j1",list:"dropped",im:"cards",lvl:"Program page",
+ q:"We currently sponsor ECFMG J1 visas or the continuity of H1B visas.",
+ url:"https://research.massgeneralbrigham.org/en/education-and-training/graduate-medical-education/hvi/mgb-cardio-oncology-and-amyloid-heart-disease-fellowship",
+ note:"H-1B only as a continuation. Requires a completed cardiology fellowship."},
+{n:"21",prog:"Nuclear Cardiology",inst:"Massachusetts General Hospital, Boston MA",cat:"j1",list:"dropped",im:"cards",lvl:"Search snippet",
+ q:"only J1 visas accepted",
+ url:"https://research.massgeneralbrigham.org/en/education-and-training/graduate-medical-education/hvi/mgh-nuclear-cardiology-fellowship",
+ note:"From a snippet of the old page; the current page is silent. Requires a completed cardiology fellowship."},
+{n:"29",prog:"Advanced Cardiovascular Imaging",inst:"Tufts Medical Center, Boston MA",cat:"j1",list:"dropped",im:"cards",lvl:"Directory",
+ q:"Visa Status Accepted: US Citizen, Green Card, J1 visa",
+ url:"https://www.acc.org/membership/sections-and-councils/imaging-section/training-resources",
+ note:"Requires a completed general cardiology fellowship."},
+{n:"17",prog:"Pulmonary Hypertension / PVD",inst:"University of Pennsylvania",cat:"j1",list:"dropped",im:"cards",lvl:"Search snippet",
+ q:"The Office of Graduate Medical Education only sponsors clinical J-1 visas.",
+ url:"https://pvrinstitute.org/learning-hub/news/applications-open-phpvd-fellowship-university-pennsylvania",
+ note:"Lean J-1. Requires a completed cardiology or pulmonary/critical care fellowship."},
+// ---------- Unclear ----------
+{n:"2",prog:"Women's Cardiovascular Fellowship",inst:"Inova, Fairfax VA",cat:"unclear",lean:"Lean J-1",list:"active",im:"ok",lvl:"Institution policy",
+ q:"(Inova cardiology fellowship) Applicants requiring visa sponsorship are eligible to apply through the ECFMG J-1 visa pathway.",
+ url:"https://www.inova.org/our-services/womens-cardiovascular-fellowship-program-non-acgme",
+ note:"The program page is silent. Email WCVFellowship@inova.org."},
+{n:"9",prog:"Vascular Medicine",inst:"Stanford",cat:"unclear",lean:"Lean J-1 or none",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Stanford does not sponsor H-1B visas for graduates of international medical schools.",
+ url:"https://med.stanford.edu/cvmedicine/education/non-us-apps.html",
+ note:"J-1 only if the program has NST recognition, which is unconfirmed."},
+{n:"11",prog:"CV Medicine & CT Surgery Research Fellowship",inst:"University of Kansas Medical Center",cat:"unclear",lean:"Lean H-1B only",list:"active",im:"ok",lvl:"Institution policy",
+ q:"H-1B visa sponsorship is reviewed on a case-by-case basis and dependent upon a program's ability to sponsor.",
+ url:"https://www.kumc.edu/school-of-medicine/academics/departments/cardiovascular-medicine/fellowships/cardiovascular-medicine-and-cardiothoracic-surgery-research-fellowship.html",
+ note:"Not NST-tagged, so a clinical J-1 is unlikely. LCAs exist for “Cardiovascular Fellow” (2022–23)."},
+{n:"18",prog:"NEOMED-affiliated cardiology",inst:"Northeast Ohio Medical University",cat:"unclear",lean:"Depends on site",list:"active",im:"ok",lvl:"Program page",
+ q:"Summa/NEOMED: “We currently do not accept H-1 visa applications.” — Aultman/NEOMED: “Yes, we sponsor J-1 visas and H-1B visas.”",
+ url:"https://www.summahealth.org/medicaleducation/fellowships/cardiovascular/how-to-apply",
+ note:"NEOMED has no physician fellowship of its own. Its affiliates run 3-year ACGME general cardiology fellowships: Summa is J-1 only, and Aultman (Canton) takes H-1B and J-1."},
+{n:"20",prog:"Vascular Medicine",inst:"Mount Sinai, New York NY",cat:"unclear",list:"active",im:"ok",lvl:"Program page",
+ q:"(no visa statement on the program page)",
+ url:"https://icahn.mssm.edu/education/residencies-fellowships/list/msh-vascular-medicine-fellowship",
+ note:"An old (2018) Sinai document limited H-1B to programs of 2 or more years."},
+{n:"23",prog:"Amyloidosis Fellowship",inst:"UPMC / University of Pittsburgh",cat:"unclear",list:"active",im:"ok",lvl:"Program page",
+ q:"(only a listing: “Amyloidosis Fellowship Director: Prem Soman, MD, PhD”)",
+ url:"https://dom.pitt.edu/card/advanced-fellowships/",
+ note:"No details on eligibility, length or visa. Contact goppmanda@upmc.edu."},
+{n:"30",prog:"Cardio-Oncology",inst:"UAB, Birmingham AL",cat:"unclear",lean:"Lean J-1",list:"active",im:"ok",lvl:"Institution policy",
+ q:"The strongly preferred option is for residents and fellows to undertake their training in J-1 status sponsored by ECFMG.",
+ url:"https://www.uab.edu/global/employment-immigration-services/employment-sponsorship-options-at-uab/residents-and-fellows-in-heersink-school-of-medicine",
+ note:"No program page. Year 2 is T32-funded, usually citizens/PR only. Contact clenneman@uabmc.edu."},
+{n:"44",prog:"Preventive Cardiology",inst:"Emory, Atlanta GA",cat:"unclear",list:"active",im:"ok",lvl:"Directory",
+ q:"Visa: Yes",
+ url:"https://www.acc.org/membership/sections-and-councils/prevention-of-cardiovascular-disease-section/resources/fellowship-programs",
+ note:"Visa type not given. Emory GME allows J-1 or H-1B. There is no program page, so it may be inactive."},
+{n:"28",prog:"Vascular Medicine (1 yr, non-ACGME)",inst:"University of Virginia",cat:"unclear",lean:"Lean J-1",list:"active",im:"ok",lvl:"Institution policy",
+ q:"Institutionally, we sponsor the J1 clinical visa. Decisions about sponsorship of other visa type are made at the department level.",
+ url:"https://med.virginia.edu/gme/applicant-information/",
+ note:"The program page is silent. Requires 2 or more years of US IM residency."},
+{n:"22",prog:"J.D. Murphy Jr. Cardio-Oncology",inst:"MedStar Washington Hospital Center / Georgetown",cat:"unclear",lean:"Lean J-1",list:"active",im:"ok",lvl:"Institution policy",
+ q:"(MWHC Advanced HF, same department) Should you require work authorization to be in the United States, please note that we sponsor only J visas.",
+ url:"https://www.medstarhealth.org/news-and-publications/news/generous-philanthropic-gift-establishes-new-cardio-oncology-fellowship-program",
+ note:"The program has no page of its own. Apply by emailing a CV to Cardio-oncology@medstar.net."},
+{n:"45",prog:"Preventive Cardiology",inst:"Brown University / Providence VA",cat:"unclear",list:"active",im:"ok",lvl:"Directory",
+ q:"Prerequisites: MD Internal Medicine or Cardiology … Visa: Yes",
+ url:"https://www.acc.org/membership/sections-and-councils/prevention-of-cardiovascular-disease-section/resources/fellowship-programs",
+ note:"Visa type not given. The contacts are at the VA, and VA rules may apply. No program page."},
+{n:"46",prog:"Preventive Cardiology",inst:"University of Minnesota",cat:"unclear",list:"active",im:"ok",lvl:"Directory",
+ q:"Visa: Yes — but UMN cardiology: “Our programs cannot sponsor H-1B visas for the 26-27 academic year.”",
+ url:"https://sites.google.com/umn.edu/umn-cvd-fellowship/application-process",
+ note:"The program link is dead and it's not on UMN's fellowship list, so it may no longer exist."},
+{n:"35",prog:"Cardiovascular Imaging",inst:"St. Francis Hospital, Roslyn NY",cat:"unclear",lean:"Lean no visa",list:"active",im:"cards",lvl:"Directory",
+ q:"Eligible: Cardiology Fellowship / Visa Status Accepted: US Citizens, Green Card",
+ url:"https://catholichealthli.org/st-francis-hospital/cardiovascular-imaging-fellowship",
+ note:"Conflicting evidence: 2025 H-1B LCAs exist for other St. Francis fellows. Prefers completed cardiology fellows."},
+{n:"8",prog:"Vascular Medicine",inst:"Mayo Clinic, Rochester MN",cat:"unclear",lean:"Mayo-wide H-1B + J-1",list:"dropped",im:"ok",lvl:"Institution policy",
+ q:"Mayo Clinic will not pursue a new H-1B visa for an applicant whose status would require payment of additional unapproved sponsorship fees … the ECFMG J-1 visa will most likely be utilized instead.",
+ url:"https://college.mayo.edu/academics/residencies-and-fellowships/cardiology-vascular-medicine-fellowship-minnesota/admissions",
+ note:"The program page is silent. Contact fate.ellie@mayo.edu."},
+{n:"24",prog:"Advanced Preventive Cardiology",inst:"Mount Sinai, New York NY",cat:"unclear",lean:"Implies H-1B",list:"dropped",im:"ok",lvl:"Program page",
+ q:"fellows must obtain a full New York State medical license, or if on a work visa, a limited license.",
+ url:"https://icahn.mssm.edu/education/residencies-fellowships/list/advanced-preventative-cardiology-fellowship",
+ note:"J-1 not mentioned. All 3 Steps required.",dl:"The Oct 1 cycle has passed"},
+{n:"43",prog:"Vascular Medicine",inst:"Emory, Atlanta GA",cat:"unclear",list:"dropped",im:"ok",lvl:"Institution policy",
+ q:"(Emory GME) IMGs … enter the training program on a J-1 or H-1B visa.",
+ url:"https://med.emory.edu/departments/medicine/divisions/cardiology/education/vascular-medicine.html",
+ note:"The program page is silent.",dl:"Window closed Sept 30"},
+// ---------- No visa ----------
+{n:"37",prog:"Advanced HF & Transplant (non-accredited)",inst:"UTMB, Galveston TX",cat:"none",list:"dropped",im:"ok",lvl:"Program page",
+ q:"The Advanced Heart Failure & Transplant Cardiology non-accredited program accepts permanent residents and US Citizens.",
+ url:"https://www.utmb.edu/cardiovascular-medicine/fellowship/advanced-heart-failure-fellowship",
+ note:"Does take IM graduates (for 2026-27 only), but sponsors no visas.",dl:"Closes Dec 31, 2026"},
+{n:"36",prog:"Advanced Cardiovascular Imaging",inst:"Aurora St. Luke's, Milwaukee WI",cat:"none",list:"dropped",im:"cards",lvl:"Directory",
+ q:"Visa Status Accepted: US Citizens, Green Cards",
+ url:"https://www.acc.org/membership/sections-and-councils/imaging-section/training-resources",
+ note:"Requires a completed cardiology fellowship."},
+];
+
+const GROUPS = [
+  {k:"both",title:"H-1B and J-1",desc:"Both visas are possible. Most rows rest on an institution-wide policy or have conditions (case-by-case, transfer-only, “sole discretion”), so check each caveat."},
+  {k:"j1",title:"J-1 only",desc:"H-1B is not offered, or only J-1 is named."},
+  {k:"unclear",title:"Unclear: email the program",desc:"No visa statement on the program page. The tag shows the most likely answer from the evidence."},
+  {k:"none",title:"No visa sponsorship",desc:"US citizens and permanent residents only."},
+];
+const LABEL = {both:"H-1B + J-1",j1:"J-1 only",unclear:"Unclear",none:"No visa"};
+const state = {cat:"all",list:"all",im:"all",q:""};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function stats(){
+  const c = k => P.filter(p=>p.cat===k).length;
+  const el = document.getElementById("stats");
+  el.innerHTML = GROUPS.map(g=>`<div class="stat ${g.k}"><b>${c(g.k)}</b><span>${g.title}</span></div>`).join("");
+  document.getElementById("bar").innerHTML = GROUPS.map(g=>`<i style="flex:${c(g.k)};background:var(--${g.k})"></i>`).join("");
+  document.getElementById("bar").setAttribute("aria-label", GROUPS.map(g=>`${g.title}: ${c(g.k)}`).join(", "));
+}
+function match(p){
+  if(state.cat!=="all" && p.cat!==state.cat) return false;
+  if(state.list!=="all" && p.list!==state.list) return false;
+  if(state.im==="ok" && p.im==="cards") return false;
+  if(state.q){ const h=(p.prog+" "+p.inst+" "+p.note+" "+p.q).toLowerCase(); if(!h.includes(state.q)) return false; }
+  return true;
+}
+function card(p){
+  const tags = [`<span class="tag ${p.cat}">${LABEL[p.cat]}${p.lean?" · "+esc(p.lean):""}</span>`];
+  if(p.im==="cards") tags.push(`<span class="tag bad">Needs cardiology fellowship</span>`);
+  if(p.dl) tags.push(`<span class="tag plain">${esc(p.dl)}</span>`);
+  tags.push(`<span class="tag plain">${esc(p.lvl)}</span>`);
+  if(p.list==="dropped") tags.push(`<span class="tag plain">Dropped from shortlist</span>`);
+  return `<article class="card ${p.cat} ${p.list}">
+    <div class="card-top"><div><h3>${esc(p.prog)}</h3><div class="inst">${esc(p.inst)}</div></div><span class="num">#${esc(p.n)}</span></div>
+    <div class="tags">${tags.join("")}</div>
+    <blockquote>${esc(p.q)}</blockquote>
+    <p class="note">${esc(p.note)}</p>
+    <a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">Source</a>
+  </article>`;
+}
+function render(){
+  const list = P.filter(match);
+  document.getElementById("count").textContent = `${list.length} of ${P.length} programs`;
+  const out = GROUPS.map(g=>{
+    const items = list.filter(p=>p.cat===g.k).sort((a,b)=>(a.list===b.list?0:a.list==="active"?-1:1));
+    if(!items.length) return "";
+    return `<section class="group"><div class="group-head"><h2>${g.title}</h2><span class="count">${items.length}</span></div>
+      <p class="muted small">${g.desc}</p><div class="cards">${items.map(card).join("")}</div></section>`;
+  }).join("");
+  document.getElementById("groups").innerHTML = out || `<p class="empty">No programs match these filters.</p>`;
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  const f=b.dataset.f; state[f]=b.dataset.v;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
+  render();
+}));
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render();});
+stats(); render();
+</script>
+</body>
+</html>
